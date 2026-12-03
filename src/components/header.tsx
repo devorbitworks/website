@@ -109,7 +109,7 @@ export function Header() {
       document.removeEventListener('keydown',onKey);screen.removeEventListener('change',resize);
     };
   },[open,route]);
-  const mainLink=(item:typeof nav[number],mobile:boolean)=><Link key={item.href} className={mobile?'mobile-main-link':'nav-root-link'} href={item.href} aria-current={route===item.href?'page':undefined} onClick={mobile?()=>{setShownOn(null);if(route===item.href)toggle.current?.focus();}:undefined}><span>{item.label}</span></Link>;
+  const mainLink=(item:typeof nav[number],mobile:boolean)=><Link key={item.href} className={mobile?'mobile-main-link':'nav-root-link'} href={item.href} aria-current={route===item.href?'page':route.startsWith(`${item.href}/`)?'location':undefined} onClick={mobile?()=>{setShownOn(null);if(route===item.href)toggle.current?.focus();}:undefined}><span>{item.label}</span></Link>;
   const links = (mobile = false) => nav.map(item => {
     if(item.href!=='/')return mainLink(item,mobile);
     if(mobile)return <div className="mobile-orbit-group" key={item.href}>
