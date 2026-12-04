@@ -12,9 +12,9 @@ export interface UpdatePost {
 export const updatePosts: UpdatePost[] = [
   {
     "slug": "2026-12-03-improvements",
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "kind": "개선사항 모음",
-    "title": "11월 중순 이후 주요 개선사항",
+    "title": "11월 15일 주요 개선사항",
     "summary": "인사·근무지 관리부터 계약·문서·앱까지, 완료·배포된 11개 주요 개선사항을 정리했습니다.",
     "intro": "필요한 인원을 찾고 배치 현황을 확인하는 과정부터 계약정보와 문서 작업까지, 실제 적용된 개선사항을 안내합니다.",
     "groups": [

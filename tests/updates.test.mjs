@@ -7,7 +7,7 @@ import {getUpdatePost,getUpdatePosts,updatePosts} from '../src/data/updates.ts';
 const catchUp=getUpdatePost('2026-12-03-improvements');
 assert.ok(catchUp);
 test('approved catch-up post has its reviewed title and no invented release version',()=>{
-  const post=catchUp;assert.equal(post.title,'11월 중순 이후 주요 개선사항');assert.equal(post.kind,'개선사항 모음');assert.equal(post.date,'2026-12-03');assert.ok(!Object.hasOwn(post,'version'));
+  const post=catchUp;assert.equal(post.title,'11월 15일 주요 개선사항');assert.equal(post.kind,'개선사항 모음');assert.equal(post.date,'2026-12-04');assert.ok(!Object.hasOwn(post,'version'));
 });
 test('all eleven approved features stay in their two original groups',()=>{
   const groups=catchUp.groups;assert.deepEqual(groups.map(g=>g.items.length),[6,5]);assert.deepEqual(groups.flatMap(g=>g.items.map(x=>x.id)),['monthly-hires','complex-workers','worker-filters','worker-list-export','assignment-dates','assignment-overview','past-contract-site','complex-contract-filters','contract-rounds-amounts','attachments-documents','app-official-documents']);for(const x of groups.flatMap(g=>g.items))assert.ok(x.body.length>25,x.id);
