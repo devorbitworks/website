@@ -1,24 +1,22 @@
 import type {Metadata} from 'next';
 import {Art,ArrowLink,Copy,Steps} from '@/components/ui';
+import {ProductScreen} from '@/components/product-screen';
 import {ProductStage} from '@/components/product-stage';
 import {InquiryForm} from '@/components/inquiry-form';
 import {section} from '@/lib/design';
 import {operationFeatureIds} from '@/lib/navigation';
+import {qualityCopy} from '@/lib/quality-copy';
+import {SectionNavigation} from '@/components/section-navigation';
 
 export const metadata:Metadata={alternates:{canonical:'/'}};
 
-const orbit=(name:string)=>section('orbit',`section/orbit-${name}`);
+const orbit=(name:string)=>{const s=section('orbit',`section/orbit-${name}`);const copy=qualityCopy[name]??{};return {...s,t:s.t.map((text,i)=>copy[i]??text),mt:s.mt.map((text,i)=>copy[i]??text)};};
 export default function Home(){
   const hero=orbit('hero'), toc=orbit('toc'), review=orbit('review'), patrol=orbit('patrol'), details=orbit('details'), on=orbit('onboarding'), inquiry=orbit('inquiry');
   return <>
-    <section className="orbit-hero arrival"><div className="wrap centered">
-      <Art asset={hero.a[0]} mobile={hero.ma[0]} alt="Orbitworks" className="orbit-logo enter-title" priority/>
-      <h1 className="copy enter-title"><Copy text={hero.t[0]} mobile={hero.mt[0]}/></h1><p className="copy lead enter-title"><Copy text={hero.t[1]} mobile={hero.mt[1]}/></p>
-      <div className="hero-actions enter-visual"><ArrowLink href="#inquiry">{hero.t[2]}</ArrowLink><ArrowLink href="#product" variant="plain">{hero.t[4]}</ArrowLink></div>
-      <figure className="hero-product enter-visual"><ProductStage desktop={hero.a[1]} mobile={hero.ma[1]} alt="오빗웍스 계약 현황 화면" panelLabel="계약 종료 예정과 확인 사항 요약 강조" priority/><figcaption>{hero.t[6]}</figcaption></figure>
-    </div></section>
-    <nav className="section-nav" aria-label="오빗웍스 페이지 목차"><div className="wrap orbit-toc">{['product','deployment','patrol','features','inquiry'].map((id,i)=><a href={`#${id}`} key={id}>{toc.t[i]}</a>)}</div></nav>
-    <div id="complexes" tabIndex={-1} style={{scrollMarginTop:24}}><Product name="contracts" id="product"/></div>
+    <section className="orbit-hero arrival"><Art asset={{asset:'/quality-v2/site-scene.webp',w:2000,h:1139}} alt="" className="hero-scene" priority/><div className="wrap hero-layout"><div className="hero-copy"><Art asset={hero.a[0]} mobile={hero.ma[0]} alt="Orbitworks" className="orbit-logo enter-title" priority/><h1 className="copy enter-title"><Copy text={hero.t[0]} mobile={hero.mt[0]}/></h1><p className="copy lead enter-title"><Copy text={hero.t[1]} mobile={hero.mt[1]}/></p><div className="hero-actions"><ArrowLink href="#inquiry">{hero.t[2]}</ArrowLink><ArrowLink href="#product" variant="plain">{hero.t[4]}</ArrowLink></div></div><div className="hero-product enter-visual"><ProductScreen hero/></div></div></section>
+    <SectionNavigation labels={toc.t}/>
+    <div id="complexes" tabIndex={-1} style={{scrollMarginTop:174}}><Product name="contracts" id="product"/></div>
     <Product name="personnel" id="personnel"/>
     <section className="review dark"><div className="wrap review-inner" data-reveal><Art asset={review.a[0]} mobile={review.ma[0]} alt=""/><p className="eyebrow">{review.t[0]}</p><figure><blockquote className="copy">{review.t[1]}</blockquote><figcaption><strong>{review.t[2]}</strong><span>{review.t[3]}</span></figcaption></figure></div></section>
     <Product name="deployment" id="deployment"/>
@@ -42,8 +40,7 @@ function Product({name,id}:{name:'contracts'|'personnel'|'deployment';id:string}
       <p className="copy lead"><Copy text={t[2]} mobile={mt[2]}/></p>
     </header>
     <figure className="product-visual">
-      <ProductStage desktop={a[0]} mobile={ma[0]} alt={personnel?'빈 근로자 등록 화면':deployment?'배치·폐지 처리 상태 화면':'단지별 계약 목록과 계약 상태 화면'} panelLabel={personnel?'근로자 등록 양식 강조':deployment?'발송 상태 패널 강조':undefined}/>
-      {personnel&&<figcaption className="product-caption">{t[4]}</figcaption>}
+      {name==='contracts'?<ProductScreen/>:personnel?<ProductScreen kind="people"/>:<ProductStage desktop={a[0]} mobile={ma[0]} alt="배치·폐지 처리 상태 화면" panelLabel="발송 상태 패널 강조"/>}
     </figure>
     <div className="product-bullets">{Array.from({length:personnel?3:2},(_,i)=>{
       const desktopIndex=start+i*2, mobileIndex=4+i*2;
