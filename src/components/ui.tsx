@@ -9,7 +9,7 @@ export function Art({asset,mobile,alt='',className='',priority=false}:{asset:Ass
   return <picture className={'art '+className}>{mobile&&<source media="(max-width: 767px)" srcSet={mobile.asset} width={Math.round(mobile.w)} height={Math.round(mobile.h)}/>}<img src={asset.asset} width={Math.round(asset.w)} height={Math.round(asset.h)} alt={alt} loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async"/></picture>;
 }
 export function ArrowLink({href,children,variant='solid'}:{href:string;children:ReactNode;variant?:'solid'|'plain'|'light'}) {
-  const props={className:'arrow-link '+variant,children:<>{children}<span aria-hidden="true">↗</span></>};
+  const props={className:'arrow-link '+variant,children:<>{children}{variant==='plain'&&<span aria-hidden="true">↓</span>}</>};
   return href.startsWith('#') ? <a href={href} {...props}/> : <Link href={href} {...props}/>;
 }
 export function Steps({text,start,count,className=''}:{text:string[];start:number;count:number;className?:string}) {
