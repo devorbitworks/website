@@ -120,14 +120,14 @@ export function Header() {
       <button type="button" className="nav-root-link orbit-menu-trigger" ref={megaTrigger} aria-current={route==='/'?'page':undefined} aria-expanded={megaOpen} aria-controls="orbit-feature-menu" onClick={()=>{clearClose();setMegaShownOn(megaOpen?null:route);}} onKeyDown={triggerKey}><span>{item.label}</span><ChevronDown size={11} className="orbit-menu-chevron" aria-hidden="true"/><small>{item.detail}</small></button>
       <div id="orbit-feature-menu" className="orbit-mega" hidden={!megaOpen} role="region" aria-label="오빗웍스 기능 바로가기">
         <div className="wrap orbit-mega-inner"><ul className="orbit-feature-grid">{orbitShortcuts.map(shortcut=><li key={shortcut.id}><FeatureLink item={shortcut} onChoose={chooseFeature}/></li>)}</ul>
-          <aside className="orbit-mega-aside"><a href="/" className="orbit-product-preview" onClick={chooseFeature}><strong>오빗웍스 둘러보기 <ArrowRight size={15} aria-hidden="true"/></strong><div className="orbit-preview-frame"><img src="/assets/orbit-menu-dashboard.png" alt="가상 예시 데이터로 재구성한 오빗웍스 대시보드 미리보기" width={1200} height={488}/><span className="orbit-preview-caption">대시보드 예시</span></div></a><div className="orbit-more-links">{orbitMoreShortcuts.map(shortcut=><FeatureLink item={shortcut} key={shortcut.id} onChoose={chooseFeature}/>)}</div><a href="/#inquiry" className="orbit-menu-contact" onClick={chooseFeature}>도입 상담 바로가기 <ArrowRight size={14} aria-hidden="true"/></a></aside>
+          <aside className="orbit-mega-aside"><Link href="/" className="orbit-product-preview" onClick={chooseFeature}><strong>오빗웍스 둘러보기 <ArrowRight size={15} aria-hidden="true"/></strong><div className="orbit-preview-frame"><img src="/assets/orbit-menu-dashboard.png" alt="가상 예시 데이터로 재구성한 오빗웍스 대시보드 미리보기" width={1200} height={488}/><span className="orbit-preview-caption">대시보드 예시</span></div></Link><div className="orbit-more-links">{orbitMoreShortcuts.map(shortcut=><FeatureLink item={shortcut} key={shortcut.id} onChoose={chooseFeature}/>)}</div><Link href="/#inquiry" className="orbit-menu-contact" onClick={chooseFeature}>도입 상담 바로가기 <ArrowRight size={14} aria-hidden="true"/></Link></aside>
         </div>
       </div>
     </div>;
   });
-  return <header className="site-header" id="top"><div className="wrap header-inner">
+  return <header className="site-header"><div className="wrap header-inner">
     <Link href="/" aria-label="가디언링크 홈" onClick={()=>{setShownOn(null);closeMega();}}><picture><source media="(max-width: 767px)" srcSet="/assets/orbit-mobile-01.png"/><img className="header-logo" width="188" height="38" src="/assets/orbit-desktop-01.png" alt="Guardian Link" /></picture></Link>
-    <nav className="desktop-nav" aria-label="주 메뉴">{links()}</nav>
+    <nav className="desktop-nav" aria-label="주 메뉴">{links()}</nav><Link className="header-consult" href="/#inquiry" onClick={chooseFeature}>도입 상담</Link>
     <button type="button" className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="mobile-menu" aria-label={open?'메뉴 닫기':'메뉴 열기'} onClick={()=>{setShownOn(open?null:route);setMobileFeaturesOn(null);}}><i/><i/><i/></button>
   </div><div className="mobile-scrim" data-open={open} onClick={()=>{setShownOn(null);toggle.current?.focus();}} aria-hidden="true"/>
   <nav id="mobile-menu" ref={drawer} className="mobile-nav" data-open={open} inert={!open} aria-label="모바일 주 메뉴">{links(true)}</nav></header>;
