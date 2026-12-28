@@ -19,7 +19,7 @@ export default async function UpdateDetail({params}:Props){
     </header>
     <div className="update-article-layout"><aside className="update-toc"><nav aria-label="게시글 목차"><p>이번 업데이트</p><ol>{post.groups.map(group=><li key={group.id}><a href={`#${group.id}`}>{group.title}<span>{group.items.length}</span></a></li>)}</ol></nav></aside>
       <div className="update-article-body">{post.groups.map(group=><section className="update-group" key={group.id} id={group.id}><header className="update-group-header"><p className="eyebrow">오빗웍스 개선사항</p><h2>{group.title}</h2></header>{group.items.map(item=><section className="update-feature" key={item.id} id={item.id}><h3>{item.title}</h3><p className="update-feature-copy">{item.body}</p>{item.image&&<UpdateScreenshot image={item.image}/>}</section>)}</section>)}
-        <footer className="update-article-footer"><p>완료·배포된 주요 개선사항을 기준으로 안내합니다.</p><Link href="/updates" className="update-back"><span aria-hidden="true">←</span> 전체 업데이트 보기</Link></footer>
+        <footer className="update-article-footer"><p>오빗웍스는 고객사의 의견을 적극 반영해 기능을 꾸준히 개선해 나갑니다.</p><Link href="/updates" className="update-back"><span aria-hidden="true">←</span> 전체 업데이트 보기</Link></footer>
       </div>
     </div>
   </article>;
